@@ -81,28 +81,28 @@ Editor, open the app in a private window at 360px and at desktop width, and walk
 through spec Story 1 scenarios 1–9 (quickstart §4: "Signed-out view", "Multiple
 sessions on one date", "Day modal", "Month navigation", "Time zone").
 
-- [ ] T012 [US1] Implement `listMonth(year, month)` in src/lib/sessions.ts: select `*` from `training_sessions` between `monthRange` first/last, ordered by session_date, start_time, created_at. Return `{ data, error }` with the error converted by `toHebrewError`
-- [ ] T013 [P] [US1] Create src/components/MonthCalendar.tsx:
+- [X] T012 [US1] Implement `listMonth(year, month)` in src/lib/sessions.ts: select `*` from `training_sessions` between `monthRange` first/last, ordered by session_date, start_time, created_at. Return `{ data, error }` with the error converted by `toHebrewError`
+- [X] T013 [P] [US1] Create src/components/MonthCalendar.tsx:
   - Month title plus "החודש הקודם" / "החודש הבא" buttons with RTL-correct chevrons
   - Weekday header row א׳–ש׳
   - 7-column grid of day `<button>`s from `monthGrid`
   - Today outlined; days with sessions get a dot and bold number
   - `aria-label` with the date and session count
   - Props: `year`, `month`, `sessionCountByDate`, `onPrev`, `onNext`, `onSelectDate`
-- [ ] T014 [P] [US1] Create src/components/DayModal.tsx, a native `<dialog>` opened with `showModal()` when `date` is non-null:
+- [X] T014 [P] [US1] Create src/components/DayModal.tsx, a native `<dialog>` opened with `showModal()` when `date` is non-null:
   - Header: `formatDayHeading(date)` plus an X button (`aria-label="סגירה"`) at the inline-end
   - Scrollable list of the day's sessions: start–end time, training type, venue, note when present; free text with `dir="auto"`; no empty placeholders
   - Empty state: exactly "אין אימונים בתאריך הזה"
   - Close paths all call `onClose`: X click; backdrop click (`event.target === dialogEl`, content inside an inner wrapper); Escape via the `cancel` event with `preventDefault()` then `onClose`
   - Restores focus to the opener
   - Accepts an optional `coachActions` render slot (used by US2)
-- [ ] T015 [P] [US1] Add calendar and modal styles to src/styles.css:
+- [X] T015 [P] [US1] Add calendar and modal styles to src/styles.css:
   - Grid cells, the session dot, and today's outline
   - `dialog` sized `width: min(100% - 2rem, 32rem)`, `max-height: 85dvh`, `padding: 0`, with a sticky header and a scrolling list
   - `dialog::backdrop { background: rgb(0 0 0 / 0.45); backdrop-filter: blur(4px); }`
   - Long text wraps (`overflow-wrap: anywhere`)
-- [ ] T016 [P] [US1] Create src/components/Header.tsx with the title "לוח אימונים" and a slot for the auth button (US1 renders the "כניסת מאמן" button with no action yet, using the exact string `'כניסת מאמן'`)
-- [ ] T017 [US1] Wire src/App.tsx (depends on T012–T016):
+- [X] T016 [P] [US1] Create src/components/Header.tsx with the title "לוח אימונים" and a slot for the auth button (US1 renders the "כניסת מאמן" button with no action yet, using the exact string `'כניסת מאמן'`)
+- [X] T017 [US1] Wire src/App.tsx (depends on T012–T016):
   - State: `viewMonth` (initialised from `israelToday()`), `sessions`, `loadError`, `selectedDate` (initially `null`, so no modal on load)
   - Fetch with `listMonth` on mount and on month change
   - Derive `sessionCountByDate`
@@ -110,7 +110,7 @@ sessions on one date", "Day modal", "Month navigation", "Time zone").
   - `onClose` sets only `selectedDate = null`, so `viewMonth` is untouched
   - Show "לא ניתן לטעון את האימונים. נסו לרענן." instead of the grid when loading fails
   - Import styles.css in src/main.tsx
-- [ ] T018 [US1] Run the US1 manual checks from quickstart §4 against `npm run dev` at 360px and at desktop width (private window, sample rows in the Table Editor), and fix any RTL, overflow, or modal-close issues found in src/components/DayModal.tsx, src/components/MonthCalendar.tsx, or src/styles.css
+- [X] T018 [US1] Run the US1 manual checks from quickstart §4 against `npm run dev` at 360px and at desktop width (private window, sample rows in the Table Editor), and fix any RTL, overflow, or modal-close issues found in src/components/DayModal.tsx, src/components/MonthCalendar.tsx, or src/styles.css
 
 **Checkpoint**: The public calendar works end to end without signing in. This is the
 MVP and could be deployed with sessions entered in the Table Editor.
@@ -126,7 +126,7 @@ that Ran can.
 **Independent Test**: `npx tsx scripts/verify-rls.ts` prints PASS for every check and
 exits 0 (spec Story 3 scenarios 1–5, SC-004).
 
-- [ ] T019 [US3] Write scripts/verify-rls.ts:
+- [X] T019 [US3] Write scripts/verify-rls.ts:
   - Load `.env.local` with `node:process.loadEnvFile` (Node 20.12+, or a tiny parser)
   - Use only `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`, and refuse to run if any env var looks like a service_role/secret key
   - (1) As Ran: insert a fixture row dated `2099-01-01`
@@ -134,7 +134,7 @@ exits 0 (spec Story 3 scenarios 1–5, SC-004).
   - (3) Sign in as `TEST_OTHER_*`: `insert` fails with `42501`; `update` / `delete` with `.select()` return 0 rows; re-read unchanged; then sign out
   - (4) As Ran: `update` the fixture succeeds and the change is visible; `delete` succeeds
   - Print PASS/FAIL per check, always clean up the fixture in `finally`, and `process.exit(1)` on any FAIL
-- [ ] T020 [US3] **(you)** Fill in the `TEST_*` credentials in `.env.local`, run `npx tsx scripts/verify-rls.ts`, and confirm every line is PASS. Optionally also run the SQL Editor backup check in quickstart §5
+- [X] T020 [US3] **(you)** Fill in the `TEST_*` credentials in `.env.local`, run `npx tsx scripts/verify-rls.ts`, and confirm every line is PASS. Optionally also run the SQL Editor backup check in quickstart §5
 
 **Checkpoint**: Database-level write protection is verified independently of any UI.
 
@@ -150,16 +150,16 @@ another session. After each step, refresh a signed-out window and confirm it mat
 (spec Story 2 scenarios 1–8; quickstart §4 "Ran saves an edit", "Delete", "Validation",
 "Wrong password", "Stacked form").
 
-- [ ] T021 [P] [US2] Create src/lib/validation.ts with `validateSession(input)`, returning per-field Hebrew errors that mirror the DB constraints: start time required; venue and training type trimmed, 1–100 chars; note at most 500; end time later than start time. Also normalise blank optional strings to `null`
-- [ ] T022 [P] [US2] Write tests/validation.test.ts covering:
+- [X] T021 [P] [US2] Create src/lib/validation.ts with `validateSession(input)`, returning per-field Hebrew errors that mirror the DB constraints: start time required; venue and training type trimmed, 1–100 chars; note at most 500; end time later than start time. Also normalise blank optional strings to `null`
+- [X] T022 [P] [US2] Write tests/validation.test.ts covering:
   - Missing start time, blank venue, and blank training type
   - A 101-character venue and a 501-character note
   - End time equal to and earlier than start time
   - A valid input, including null end time and note
-- [ ] T023 [P] [US2] Add `createSession`, `updateSession`, and `deleteSession` to src/lib/sessions.ts per contracts/sessions-access.md. Each calls `.select()`; an empty result is treated as "אין הרשאה לבצע פעולה זו"
-- [ ] T024 [P] [US2] Create src/hooks/useAuth.ts: `getSession()` on mount plus an `onAuthStateChange` subscription, exposing `{ user, signIn(email, password), signOut() }`. There is no signUp
-- [ ] T025 [P] [US2] Create src/components/LoginDialog.tsx: a `<dialog>` with email and password fields and a "התחברות" button that calls `signIn`. On failure it shows "אימייל או סיסמה שגויים". It closes with X, backdrop, or Escape like DayModal, and has no sign-up link
-- [ ] T026 [P] [US2] Create src/components/SessionForm.tsx as a stacked `<dialog>` for add/edit:
+- [X] T023 [P] [US2] Add `createSession`, `updateSession`, and `deleteSession` to src/lib/sessions.ts per contracts/sessions-access.md. Each calls `.select()`; an empty result is treated as "אין הרשאה לבצע פעולה זו"
+- [X] T024 [P] [US2] Create src/hooks/useAuth.ts: `getSession()` on mount plus an `onAuthStateChange` subscription, exposing `{ user, signIn(email, password), signOut() }`. There is no signUp
+- [X] T025 [P] [US2] Create src/components/LoginDialog.tsx: a `<dialog>` with email and password fields and a "התחברות" button that calls `signIn`. On failure it shows "אימייל או סיסמה שגויים". It closes with X, backdrop, or Escape like DayModal, and has no sign-up link
+- [X] T026 [P] [US2] Create src/components/SessionForm.tsx as a stacked `<dialog>` for add/edit:
   - Fields:
     - date (`type="date"`, prefilled)
     - start and end time (`type="time"`)
@@ -170,12 +170,12 @@ another session. After each step, refresh a signed-out window and confirm it mat
   - "שמירה" calls create or update
   - Shows server errors via `toHebrewError`
   - Ignores Escape and backdrop clicks while saving; otherwise closing returns to the day modal
-- [ ] T027 [US2] Wire coach mode (depends on T021–T026):
+- [X] T027 [US2] Wire coach mode (depends on T021–T026):
   - In src/components/Header.tsx: "כניסת מאמן" opens LoginDialog when signed out; "יציאה" calls `signOut` when signed in
   - In src/App.tsx: when `user` is set, pass `coachActions` to DayModal: "הוספת אימון", plus "עריכה" (opens SessionForm prefilled) and "מחיקה" on each session (`confirm('למחוק את האימון?')` → `deleteSession`)
   - After any successful write, refetch the visible month, keeping `viewMonth` and `selectedDate`
   - If an expired session makes a write fail, show "פג תוקף ההתחברות, יש להתחבר מחדש"
-- [ ] T028 [US2] Run the US2 manual checks from quickstart §4 at 360px and desktop: add, edit (with re-ordering), delete (empty message and the mark removed), validation errors, wrong password, Escape closing only the form, and sign-out hiding the controls. Fix any issues found
+- [X] T028 [US2] Run the US2 manual checks from quickstart §4 at 360px and desktop: add, edit (with re-ordering), delete (empty message and the mark removed), validation errors, wrong password, Escape closing only the form, and sign-out hiding the controls. Fix any issues found
 
 **Checkpoint**: All three stories work. Ran can maintain the calendar from his phone.
 
@@ -185,8 +185,8 @@ another session. After each step, refresh a signed-out window and confirm it mat
 
 **Purpose**: Ship to Vercel and do the final verification on the real link.
 
-- [ ] T029 [P] Add a short README.md: what the app is, `npm install` / `dev` / `test`, the env vars, the pointer to specs/001-training-calendar/quickstart.md for Supabase and Vercel setup, and the warning never to use the service_role key
-- [ ] T030 Run `npm run build` and `npm test`, fix any TypeScript or test failures, and check that the gzipped JS in dist/ is under about 150 KB
+- [X] T029 [P] Add a short README.md: what the app is, `npm install` / `dev` / `test`, the env vars, the pointer to specs/001-training-calendar/quickstart.md for Supabase and Vercel setup, and the warning never to use the service_role key
+- [X] T030 Run `npm run build` and `npm test`, fix any TypeScript or test failures, and check that the gzipped JS in dist/ is under about 150 KB
 - [ ] T031 **(you)** Push to GitHub, import the repo in Vercel (Vite preset), add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for Production and Preview, and deploy. Optionally set the Supabase Site URL (quickstart §3)
 - [ ] T032 **(you)** Run the full quickstart §4 checklist on the production URL, including opening it from WhatsApp on a real phone, then share the link with the team. Delete or keep the test account per quickstart §5
 
