@@ -28,3 +28,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Local copies of migrations with real IDs filled in (T006)
+supabase/local/

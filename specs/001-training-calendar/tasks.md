@@ -33,7 +33,7 @@ cannot be done from code.
 - [X] T001 Scaffold a Vite React + TypeScript app at the repo root (`npm create vite@latest . -- --template react-ts`), remove the demo assets/CSS, and add `@supabase/supabase-js` (dependency) plus `vitest` and `tsx` (dev dependencies) in package.json, with scripts `dev`, `build`, `preview`, `test` (`vitest run`)
 - [X] T002 [P] Set `<html lang="he" dir="rtl">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`, and `<title>לוח אימונים</title>` in index.html
 - [X] T003 [P] Create .env.example with `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `TEST_COACH_EMAIL`, `TEST_COACH_PASSWORD`, `TEST_OTHER_EMAIL`, `TEST_OTHER_PASSWORD` (empty values, with a comment that the service_role/secret key must never be added), and make sure `.env.local` and `.env*.local` are listed in .gitignore
-- [ ] T004 [P] **(you)** Create the Supabase project, turn off "Allow new users to sign up", create Ran's user and the temporary second test user (Auto Confirm), and copy Ran's User UID (see specs/001-training-calendar/quickstart.md §1 steps 1–4)
+- [X] T004 [P] **(you)** Create the Supabase project, turn off "Allow new users to sign up", create Ran's user and the temporary second test user (Auto Confirm), and copy Ran's User UID (see specs/001-training-calendar/quickstart.md §1 steps 1–4)
 
 ---
 
@@ -44,10 +44,10 @@ story depends on these.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Write supabase/migrations/0001_training_sessions.sql exactly as in specs/001-training-calendar/data-model.md: table, check constraints, `(session_date, start_time)` index, `revoke all` then grants, `enable row level security`, and the 4 policies, keeping the `<RAN_USER_UUID>` placeholder in all 4 places
-- [ ] T006 **(you)** Replace `<RAN_USER_UUID>` with Ran's UID in a local copy of supabase/migrations/0001_training_sessions.sql, run it in the Supabase SQL Editor, confirm "RLS enabled" on `training_sessions`, then copy the Project URL and anon/publishable key into `.env.local` (quickstart §1 steps 5–6, §2)
-- [ ] T007 [P] Create src/lib/supabase.ts: read `import.meta.env.VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, throw a clear error if either is missing, and export a single `createClient` instance. Also add a typed `TrainingSession` / `SessionInput` interface (per contracts/sessions-access.md) in src/lib/types.ts
-- [ ] T008 [P] Create src/lib/dates.ts with pure functions:
+- [X] T005 Write supabase/migrations/0001_training_sessions.sql exactly as in specs/001-training-calendar/data-model.md: table, check constraints, `(session_date, start_time)` index, `revoke all` then grants, `enable row level security`, and the 4 policies, keeping the `<RAN_USER_UUID>` placeholder in all 4 places
+- [X] T006 **(you)** Replace `<RAN_USER_UUID>` with Ran's UID in a local copy of supabase/migrations/0001_training_sessions.sql, run it in the Supabase SQL Editor, confirm "RLS enabled" on `training_sessions`, then copy the Project URL and anon/publishable key into `.env.local` (quickstart §1 steps 5–6, §2)
+- [X] T007 [P] Create src/lib/supabase.ts: read `import.meta.env.VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`, throw a clear error if either is missing, and export a single `createClient` instance. Also add a typed `TrainingSession` / `SessionInput` interface (per contracts/sessions-access.md) in src/lib/types.ts
+- [X] T008 [P] Create src/lib/dates.ts with pure functions:
   - `israelToday(): string` (YYYY-MM-DD via `Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' })`)
   - `monthGrid(year, month): (string | null)[]` (Sunday-first, padded to whole weeks)
   - `monthRange(year, month)` returning `{ first, last }`
@@ -56,9 +56,9 @@ story depends on these.
   - `formatDayHeading(isoDate)` (he-IL weekday, day, month, year)
   - `formatTime('HH:MM:SS') → 'HH:MM'`
   - `sortSessions(sessions)` (by start_time, then created_at)
-- [ ] T009 [P] Create src/lib/errors.ts with `toHebrewError(error): string`, mapping invalid credentials, `42501` / empty write result, expired JWT, `23514`, network failure, and the fallback to the exact Hebrew messages in contracts/sessions-access.md
-- [ ] T010 [P] Create src/styles.css base: system font stack, CSS custom properties for colours/spacing, logical properties only (no left/right), a mobile-first single centred column (`max-width: 40rem`), buttons at least 44px tall, and `body:has(dialog[open]) { overflow: hidden; }`
-- [ ] T011 [P] Write tests/dates.test.ts (Vitest):
+- [X] T009 [P] Create src/lib/errors.ts with `toHebrewError(error): string`, mapping invalid credentials, `42501` / empty write result, expired JWT, `23514`, network failure, and the fallback to the exact Hebrew messages in contracts/sessions-access.md
+- [X] T010 [P] Create src/styles.css base: system font stack, CSS custom properties for colours/spacing, logical properties only (no left/right), a mobile-first single centred column (`max-width: 40rem`), buttons at least 44px tall, and `body:has(dialog[open]) { overflow: hidden; }`
+- [X] T011 [P] Write tests/dates.test.ts (Vitest):
   - `monthGrid` starts on Sunday and has the correct length for Feb 2027 and Mar 2027
   - `addMonths` wraps December→January and January→December
   - `israelToday` returns the Israeli date when the system TZ differs (use `vi.setSystemTime` at 23:30 UTC)
