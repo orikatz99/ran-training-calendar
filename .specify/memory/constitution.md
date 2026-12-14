@@ -1,50 +1,85 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (template) → 1.0.0
+- Principles defined (3, user-specified count; template's 5 slots reduced to 3):
+  - I. Hebrew, RTL & Responsive UI
+  - II. Public Read, Coach-Only Write (Database-Enforced)
+  - III. Small Scope, Spec-Driven Delivery
+- Added sections: Scope & Constraints, Development Workflow, Governance
+- Removed sections: Principles 4 and 5 template slots (not needed)
+- Templates:
+  - ✅ .specify/templates/plan-template.md (Constitution Check derives gates from this file; no edit needed)
+  - ✅ .specify/templates/spec-template.md (no conflicting constraints)
+  - ✅ .specify/templates/tasks-template.md (no principle-driven task types to add/remove)
+  - ✅ .specify/templates/commands/*.md (directory not present; nothing to check)
+- Deferred TODOs: none
+-->
+
+# Ran's Basketball Training Calendar Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Hebrew, RTL & Responsive UI
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- All user-facing text MUST be in Hebrew, and every page MUST render right-to-left
+  (`lang="he"`, `dir="rtl"`), including dates, times, forms, and error messages.
+- The layout MUST be responsive: the calendar, session details, and coach editing
+  controls MUST be fully usable on phone screens (from 360px wide) and on desktop.
+- No feature is done until it has been checked in RTL on both a phone-size and a
+  desktop-size viewport.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: The team and coach are Hebrew speakers who mostly check the schedule
+on their phones; Ran edits from whichever device is at hand.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Public Read, Coach-Only Write (Database-Enforced)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Anyone with the link MUST be able to view the schedule without signing in.
+- Only Ran's account MAY create, update, or delete training sessions.
+- These rules MUST be enforced at the database level (e.g., row-level security
+  policies), not only by hiding buttons in the UI. A request made directly to the
+  database with an anonymous or non-Ran identity MUST be rejected for any write.
+- Secrets with elevated privileges (service keys, admin credentials) MUST NOT be
+  shipped to the browser.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: The link will be shared freely with players and parents; the
+schedule's integrity must not depend on client code behaving correctly.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Small Scope, Spec-Driven Delivery
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- The first version MUST be small enough to build in a few hours. Features not
+  required by the approved specification are out of scope for v1.
+- Work MUST follow the approved specification. Application code MUST NOT be
+  written until the plan and the task list have both been explicitly approved.
+- Prefer the simplest workable technology and the fewest moving parts; any added
+  complexity MUST be justified in the plan's Complexity Tracking table.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: A small, approved scope keeps the project finishable and prevents
+building things nobody asked for.
+
+## Scope & Constraints
+
+- v1 covers: viewing training sessions in a calendar, viewing a session's details,
+  and Ran creating, editing, and deleting sessions.
+- Player accounts, attendance tracking, notifications, and multi-team support are
+  out of scope for v1 unless the approved specification says otherwise.
+
+## Development Workflow
+
+1. Specification (`/speckit-specify`) → approved by the user.
+2. Plan (`/speckit-plan`) → MUST pass the Constitution Check and be approved.
+3. Tasks (`/speckit-tasks`) → approved by the user.
+4. Only then implementation (`/speckit-implement`).
+
+Each gate requires explicit user approval before moving on.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes other project practices. Every plan MUST include a
+  Constitution Check against Principles I–III, and any violation MUST be justified
+  or removed.
+- Amendments are made via `/speckit-constitution`, recorded in the Sync Impact
+  Report, and approved by the user.
+- Versioning follows semantic versioning: MAJOR for removing or redefining a
+  principle, MINOR for adding a principle or section, PATCH for clarifications.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-14 | **Last Amended**: 2026-12-14
