@@ -10,7 +10,10 @@
   --color-text: #1b1f24;
   --color-muted: #5b6470;
   --color-border: #dde1e6;
-  --color-primary: #e2620f; /* basketball orange */
+  --color-primary: #d3222a; /* Ramat HaSharon red, sampled from the logo (white text 5.2:1) */
+  --color-primary-tint: #fbe4e5; /* light red background for training days */
+  --color-primary-tint-hover: #f7d0d2;
+  --color-primary-strong: #8e1218; /* dark red date text on the tint (7.8:1) */
   --color-primary-text: #ffffff;
   --color-danger: #c62828;
   --color-focus: #1565c0;
@@ -39,6 +42,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Never let the page pan sideways on iPhone, which can make the layout look off-centre. */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   min-block-size: 100dvh;
@@ -55,7 +63,8 @@ main,
   inline-size: 100%;
   max-inline-size: 40rem;
   margin-inline: auto;
-  padding-inline: var(--space-4);
+  /* Same padding on both sides (also in iPhone landscape with safe areas), so content is centred. */
+  padding-inline: max(var(--space-4), env(safe-area-inset-left), env(safe-area-inset-right));
   padding-block: var(--space-4) var(--space-6);
 }
 
@@ -152,16 +161,93 @@ select {
 
 .app-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-block-end: var(--space-4);
+  margin-block-end: 2rem; /* room above the calendar (32px on phones) */
+}
+
+/* Logo + title on the inline-start side (the right, in RTL). The title wraps. */
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.app-logo {
+  flex: none;
+  inline-size: 3.25rem; /* 52px on phones */
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: calc(var(--radius) / 1.5);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 .app-title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.625rem; /* 26px on phones; two lines next to logo + button from 360px */
+  line-height: 1.25;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.app-header .app-auth {
+  flex: none;
+}
+
+/* "כניסת מאמן" and "יציאה" share exactly the same size, font and padding. */
+.app-auth button {
+  min-block-size: var(--tap-size);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/*
+ * Phones: move header + calendar down together so the screen feels balanced.
+ * The top space grows with the visible screen height: about 29px on the smallest
+ * iPhone, about 44px on an iPhone 13, about 55px on a Pro Max, never more than 72px.
+ */
+@media (max-width: 599px) {
+  main,
+  .app {
+    padding-block-start: clamp(1rem, 15vh - 3.5rem, 4.5rem); /* fallback for older Safari */
+    padding-block-start: clamp(1rem, 15dvh - 3.5rem, 4.5rem);
+  }
+
+  /* Signed in: stack "מצב מאמן" above "יציאה" so the title keeps its room. */
+  .app-header .app-auth {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+  }
+}
+
+/* Very narrow phones (iPhone SE 1st gen, Display Zoom): keep the title to two lines. */
+@media (max-width: 359px) {
+  .app-logo {
+    inline-size: 2.75rem; /* 44px */
+  }
+  .app-title {
+    font-size: 1.1875rem; /* 19px */
+  }
+}
+
+@media (min-width: 600px) {
+  .app-header {
+    margin-block-end: 2.5rem; /* 40px on wider screens */
+  }
+  .app-logo {
+    inline-size: 4rem; /* 64px */
+  }
+  .app-title {
+    font-size: 1.75rem;
+  }
 }
 
 .status {
@@ -180,10 +266,20 @@ select {
 /* ---------- Calendar ---------- */
 
 .calendar {
+  inline-size: 100%;
+  margin-inline: auto;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: var(--space-3);
+  /* Soft club-red glow that fades into the page, stronger below the card.
+     Shadows are drawn outside the card only: the card stays white and sharp, and they
+     never add scrolling. */
+  box-shadow:
+    0 1px 3px rgb(211 34 42 / 0.08),
+    0 0 28px rgb(211 34 42 / 0.1),
+    0 24px 48px -12px rgb(211 34 42 / 0.22),
+    0 64px 96px -24px rgb(211 34 42 / 0.2);
 }
 
 .calendar-nav {
@@ -240,12 +336,12 @@ select {
 
 .day.has-sessions {
   font-weight: 700;
-  background: #fdeee3;
-  color: #8a3a06;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-strong);
 }
 
 .day.has-sessions:hover {
-  background: #fbdcc7;
+  background: var(--color-primary-tint-hover);
 }
 
 .day-dot {
@@ -391,9 +487,11 @@ dialog.modal::backdrop {
 }
 
 .coach-badge {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--color-primary);
+  white-space: nowrap;
 }
 
 .form {
